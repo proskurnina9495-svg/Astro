@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Асцендент в Стрельце</title>
+  <style>
+    :root {
+      --gold: #e8c47a;
+      --gold-soft: #f5d999;
+      --text: #f2f5f3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body { overflow-x: hidden; }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 50%, #2a0a20 0%, #120216 45%, #030005 100%),
+        url('img/oven-bg.jpg') center / cover no-repeat fixed;
+      color: var(--text);
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 30px;
+    }
+
+    .stars-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .star {
+      position: absolute; border-radius: 50%; background: #fff;
+      box-shadow: 0 0 6px 2px rgba(255,255,255,0.6), 0 0 12px 4px rgba(232,196,122,0.4);
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+    .star-blue {
+      background: #b3e5ff;
+      box-shadow: 0 0 8px 3px rgba(179,229,255,0.8), 0 0 18px 6px rgba(100,200,255,0.5);
+      animation: twinkleBlue 4s ease-in-out infinite alternate;
+    }
+    .star-gold {
+      background: var(--gold-soft);
+      box-shadow: 0 0 6px 2px rgba(232,196,122,0.9), 0 0 14px 5px rgba(232,196,122,0.5);
+      animation: twinkleGold 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { 0%{opacity:.2;transform:scale(.8)} 100%{opacity:1;transform:scale(1.2)} }
+    @keyframes twinkleBlue { 0%{opacity:.3;transform:scale(.9)} 100%{opacity:1;transform:scale(1.3)} }
+    @keyframes twinkleGold { 0%{opacity:.4;transform:scale(.7)} 100%{opacity:1;transform:scale(1.1)} }
+
+    .shooting-star {
+      position: absolute; width: 100px; height: 1px;
+      background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.9), rgba(255,255,255,0));
+      border-radius: 50%; opacity: 0; animation: shoot 6s linear infinite;
+    }
+    @keyframes shoot {
+      0% { transform: translate(0,0) rotate(-45deg); opacity: 0; }
+      10% { opacity: 1; }
+      30% { transform: translate(600px,600px) rotate(-45deg); opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .dust {
+      position: absolute; width: 2px; height: 2px;
+      background: rgba(255,255,255,0.6); border-radius: 50%;
+      animation: dustTwinkle 5s ease-in-out infinite alternate;
+    }
+    @keyframes dustTwinkle { 0%{opacity:.1} 100%{opacity:.8} }
+
+    .title {
+      margin-top: 110px; margin-bottom: 8px; text-align: center;
+      opacity: 0; transition: opacity 1s; z-index: 100; position: relative;
+    }
+    .title h1 { font-size: 32px; color: var(--gold-soft); text-shadow: 0 0 20px rgba(232,196,122,0.5); }
+    .title.active { opacity: 1; }
+
+    .wheel-container {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 600px; height: 600px; z-index: 10;
+      transition: width 1.1s ease, height 1.1s ease, top 1.1s ease, opacity 1.1s ease;
+    }
+    .wheel-container.parked {
+      width: 100px; height: 100px; top: 60px; opacity: 0.95;
+    }
+
+    .wheel {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid rgba(232,196,122,0.4);
+      box-shadow: 0 0 60px rgba(232,196,122,0.1), inset 0 0 80px rgba(0,0,0,0.8);
+      transition: border-color 1s;
+    }
+    .wheel::before {
+      content: ''; position: absolute; inset: 40px; border-radius: 50%;
+      border: 1px solid rgba(232,196,122,0.15); pointer-events: none;
+    }
+
+    .zodiac-sign {
+      position: absolute; top: 50%; left: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 28px; color: var(--gold); text-shadow: 0 0 15px rgba(232,196,122,0.6);
+      font-family: 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif; font-variant-emoji: text;
+      transition: opacity 0.8s ease-out, transform 1.2s cubic-bezier(.34,1.56,.64,1), font-size 1.2s ease-out;
+    }
+    .zodiac-sign span {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold-soft);
+      margin-top: 2px; white-space: nowrap; font-family: 'Segoe UI', sans-serif;
+    }
+
+    .zodiac-sign:nth-child(1)  { transform: translate(0, -220px); }
+    .zodiac-sign:nth-child(2)  { transform: translate(110px, -190px); }
+    .zodiac-sign:nth-child(3)  { transform: translate(190px, -110px); }
+    .zodiac-sign:nth-child(4)  { transform: translate(220px, 0); }
+    .zodiac-sign:nth-child(5)  { transform: translate(190px, 110px); }
+    .zodiac-sign:nth-child(6)  { transform: translate(110px, 190px); }
+    .zodiac-sign:nth-child(7)  { transform: translate(0, 220px); }
+    .zodiac-sign:nth-child(8)  { transform: translate(-110px, 190px); }
+    .zodiac-sign:nth-child(9)  { transform: translate(-190px, 110px); }
+    .zodiac-sign:nth-child(10) { transform: translate(-220px, 0); }
+    .zodiac-sign:nth-child(11) { transform: translate(-190px, -110px); }
+    .zodiac-sign:nth-child(12) { transform: translate(-110px, -190px); }
+
+    .wheel.center-sign .zodiac-sign:not(:nth-child(9)) { opacity: 0; pointer-events: none; }
+    .wheel.center-sign .zodiac-sign:nth-child(9) {
+      transform: translate(0,0) scale(3.5);
+      z-index: 20; font-size: 40px; color: var(--gold-soft);
+      text-shadow: 0 0 30px rgba(232,196,122,1), 0 0 60px rgba(232,196,122,1);
+    }
+    .wheel.center-sign .zodiac-sign:nth-child(9) span { opacity: 0; }
+    .wheel.center-sign { border-color: transparent; }
+    .wheel.center-sign::before { border-color: transparent; }
+
+    .wheel-container.parked .zodiac-sign:nth-child(9) {
+      transform: translate(0,0) scale(1.6) !important;
+      font-size: 20px !important;
+      text-shadow: 0 0 15px rgba(232,196,122,1);
+    }
+    .wheel-container.parked .zodiac-sign:nth-child(9) span { opacity: 0.85 !important; }
+
+    .zodiac-list {
+      list-style: none;
+      width: 100%;
+      max-width: 700px;
+      padding: 0 16px;
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 5;
+    }
+    .zodiac-item {
+      background: linear-gradient(135deg, rgba(232,196,122,0.10), rgba(232,196,122,0.02));
+      border: 1px solid var(--gold);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .zodiac-item.visible { opacity: 1; transform: translateX(0); }
+    .zodiac-item h3 {
+      color: var(--gold);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+    .zodiac-item p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #ffffff;
+    }
+
+    .footer {
+      max-width: 800px; margin: 10px auto 20px; padding: 30px 40px;
+      background: linear-gradient(135deg, rgba(232,196,122,0.08) 0%, rgba(232,196,122,0.02) 100%);
+      border: 1px solid var(--gold); border-radius: 16px;
+      box-shadow: 0 0 30px rgba(232,196,122,0.15), inset 0 0 20px rgba(232,196,122,0.05);
+      text-align: center; opacity: 0; transition: opacity 1s ease-out; z-index: 20; position: relative;
+    }
+    .footer.active { opacity: 1; }
+    .footer h2 { color: var(--gold); font-size: 16px; font-weight: 700; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1px; }
+    .footer p  { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 10px; }
+
+    .socials { display: flex; justify-content: center; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
+    .socials a,
+    .socials a:link,
+    .socials a:visited,
+    .socials a:hover,
+    .socials a:active,
+    .socials a:focus {
+      padding: 10px 20px; border: 1px solid var(--gold); border-radius: 30px;
+      color: var(--gold) !important; -webkit-text-fill-color: var(--gold);
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    .socials a:hover {
+      background: var(--gold);
+      color: #0a1f1c !important;
+      -webkit-text-fill-color: #0a1f1c;
+    }
+
+    @media (max-width: 600px) {
+      .title { margin-top: 90px; }
+      .title h1 { font-size: 20px; padding: 0 12px; }
+
+      .wheel-container {
+        width: 58vw; height: 58vw;
+        max-width: 250px; max-height: 250px;
+      }
+      .wheel-container.parked {
+        width: 70px; height: 70px; top: 55px;
+      }
+
+      .zodiac-sign { width: 28px; height: 28px; margin: -14px 0 0 -14px; font-size: 12px; }
+      .zodiac-sign span { font-size: 4.5px; }
+      .wheel.center-sign .zodiac-sign:nth-child(9) { font-size: 18px; }
+
+      .zodiac-sign:nth-child(1)  { transform: translate(0, -22vw); }
+      .zodiac-sign:nth-child(2)  { transform: translate(11vw, -19vw); }
+      .zodiac-sign:nth-child(3)  { transform: translate(19vw, -11vw); }
+      .zodiac-sign:nth-child(4)  { transform: translate(22vw, 0); }
+      .zodiac-sign:nth-child(5)  { transform: translate(19vw, 11vw); }
+      .zodiac-sign:nth-child(6)  { transform: translate(11vw, 19vw); }
+      .zodiac-sign:nth-child(7)  { transform: translate(0, 22vw); }
+      .zodiac-sign:nth-child(8)  { transform: translate(-11vw, 19vw); }
+      .zodiac-sign:nth-child(9)  { transform: translate(-19vw, 11vw); }
+      .zodiac-sign:nth-child(10) { transform: translate(-22vw, 0); }
+      .zodiac-sign:nth-child(11) { transform: translate(-19vw, -11vw); }
+      .zodiac-sign:nth-child(12) { transform: translate(-11vw, -19vw); }
+
+      .zodiac-item { padding: 12px 14px; }
+      .zodiac-item h3 { font-size: 12px; }
+      .zodiac-item p  { font-size: 12px; }
+
+      .footer {
+        width: calc(100% - 24px);
+        padding: 14px 13px;
+        border-radius: 12px;
+      }
+      .footer h2 { font-size: 11px; margin-bottom: 8px; }
+      .footer p  { font-size: 10.5px; line-height: 1.4; margin-bottom: 6px; }
+      .socials   { gap: 8px; margin-top: 10px; }
+      .socials a { padding: 6px 12px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars-layer">
+    <div class="star" style="top: 10%; left: 15%; width: 4px; height: 4px; animation-delay: 0s;"></div>
+    <div class="star" style="top: 25%; left: 80%; width: 3px; height: 3px; animation-delay: 1.2s;"></div>
+    <div class="star" style="top: 70%; left: 10%; width: 5px; height: 5px; animation-delay: 2.5s;"></div>
+    <div class="star" style="top: 85%; left: 90%; width: 3px; height: 3px; animation-delay: 0.8s;"></div>
+    <div class="star" style="top: 45%; left: 5%;  width: 4px; height: 4px; animation-delay: 1.8s;"></div>
+    <div class="star" style="top: 60%; left: 95%; width: 4px; height: 4px; animation-delay: 0.5s;"></div>
+
+    <div class="star star-blue" style="top: 15%; left: 90%; width: 6px; height: 6px; animation-delay: 0s;"></div>
+    <div class="star star-blue" style="top: 80%; left: 5%;  width: 5px; height: 5px; animation-delay: 1.5s;"></div>
+    <div class="star star-blue" style="top: 5%;  left: 50%; width: 4px; height: 4px; animation-delay: 0.7s;"></div>
+
+    <div class="star star-gold" style="top: 35%; left: 12%; width: 4px; height: 4px; animation-delay: 0.3s;"></div>
+    <div class="star star-gold" style="top: 55%; left: 88%; width: 5px; height: 5px; animation-delay: 1.1s;"></div>
+    <div class="star star-gold" style="top: 90%; left: 40%; width: 3px; height: 3px; animation-delay: 2.2s;"></div>
+    <div class="star star-gold" style="top: 20%; left: 25%; width: 4px; height: 4px; animation-delay: 1.7s;"></div>
+    <div class="star star-gold" style="top: 75%; left: 75%; width: 3px; height: 3px; animation-delay: 0.9s;"></div>
+
+    <div class="dust" style="top: 8%;  left: 40%; animation-delay: 0.2s;"></div>
+    <div class="dust" style
+
+
+="top: 30%; left: 60%; animation-delay: 1.4s;"></div>
+    <div class="dust" style="top: 50%; left: 20%; animation-delay: 0.9s;"></div>
+    <div class="dust" style="top: 65%; left: 35%; animation-delay: 2s;"></div>
+    <div class="dust" style="top: 78%; left: 50%; animation-delay: 0.6s;"></div>
+    <div class="dust" style="top: 88%; left: 70%; animation-delay: 1.8s;"></div>
+
+    <div class="shooting-star" style="top: 10%; left: 10%; animation-delay: 2s;"></div>
+    <div class="shooting-star" style="top: 30%; left: 50%; animation-delay: 5s;"></div>
+    <div class="shooting-star" style="top: 60%; left: 20%; animation-delay: 8s;"></div>
+  </div>
+
+  <div class="title" id="title">
+    <h1>Асцендент в Стрельце</h1>
+  </div>
+
+  <div class="wheel-container" id="wheelContainer">
+    <div class="wheel" id="mainWheel">
+      <div class="zodiac-sign">♈<span>Овен</span></div>
+      <div class="zodiac-sign">♉<span>Телец</span></div>
+      <div class="zodiac-sign">♊<span>Близнецы</span></div>
+      <div class="zodiac-sign">♋<span>Рак</span></div>
+      <div class="zodiac-sign">♌<span>Лев</span></div>
+      <div class="zodiac-sign">♍<span>Дева</span></div>
+      <div class="zodiac-sign">♎<span>Весы</span></div>
+      <div class="zodiac-sign">♏<span>Скорпион</span></div>
+      <div class="zodiac-sign">♐<span>Стрелец</span></div>
+      <div class="zodiac-sign">♑<span>Козерог</span></div>
+      <div class="zodiac-sign">♒<span>Водолей</span></div>
+      <div class="zodiac-sign">♓<span>Рыбы</span></div>
+    </div>
+  </div>
+
+  <ul class="zodiac-list" id="zodiacList">
+    <li class="zodiac-item">
+      <h3>Внешность</h3>
+      <p>Ты входишь свободно и широко — как будто тебе всегда есть куда идти. Открытая улыбка, лёгкий шаг, взгляд, устремлённый вперёд. Часто — светлые или выразительные черты, любовь к движению, ощущение пространства вокруг. Люди замечают тебя и одновременно чувствуют: рядом с этим человеком можно дышать.</p>
+    </li>
+    <li class="zodiac-item">
+      <h3>Взгляд</h3>
+      <p>Взгляд не цепляется — он устремлён вперёд и вширь. Ты смотришь будто сквозь человека — не мимо, а дальше: на горизонт, на смысл, на то, что может быть. В этом взгляде — любопытство и честность. Люди под ним чувствуют себя свободнее и на всякий случай перестают врать: с тобой это бесполезно, ты всё равно не обидишься, а просто уйдёшь.</p>
+    </li>
+    <li class="zodiac-item">
+      <h3>Энергия</h3>
+      <p>Мутабельный огонь — ты движешься, зажигаешь, расширяешь границы. У тебя дар вдохновлять, видеть возможность там, где другие видят проблему, и превращать рутину в приключение. Твоя сила — в оптимизме, который не наивный, а выносливый: ты веришь в лучшее, потому что прошла через плохое.</p>
+    </li>
+    <li class="zodiac-item">
+      <h3>Стиль</h3>
+      <p>Ты выбираешь свободу. Удобная, живая, немного небрежная элегантность — вещи, в которых можно идти куда угодно. Любишь яркие акценты, путешественные детали, этнические нотки. Твой образ говорит: «мне важно, чтобы было интересно — и неважно, что скажут».</p>
+    </li>
+    <li class="zodiac-item">
+      <h3>Изюминка</h3>
+      <p>Ты умеешь видеть большое там, где другие видят малое. Замечаешь возможности, чувствуешь перспективу, заражаешь энтузиазмом. Твой дар — расширять рамки: смеяться над тем, что других пугает, и находить общий язык с совершенно разными людьми. Делаешь жизнь вокруг больше — в прямом и переносном смысле.</p>
+    </li>
+    <li class="zodiac-item">
+      <h3>Притягательность</h3>
+      <p>Ты притягиваешь свободой. Не обещаниями, а самой атмосферой приключения — рядом с тобой кажется, будто всё возможно и весь мир открыт. Люди тянутся к тебе, потому что ты даёшь редкое: право быть собой, не оправдываясь. Ты как попутный ветер — непонятно, куда несёт, но лететь хочется.</p>
+    </li>
+    <li class="zodiac-item">
+      <h3>Что скрыто</h3>
+      <p>Под легкостью — страх привязки. Ты бежишь не от людей, а от ограничений: от скуки, от рутины, от клетки. Но иногда этот бег лишает тебя глубины, ко
+
+
+торую ты могла бы найти. Внутри — не пустота, а тяга к смыслу, которую ты не всегда показываешь, потому что боишься, что это «слишком серьёзно».</p>
+    </li>
+    <li class="zodiac-item">
+      <h3>Что раздражает</h3>
+      <p>Зажатость, ограничения без причины, мелочный контроль. Люди, которые тянут вниз, мусолят одно и то же, живут в жалости к себе. И ещё — неискренний пафос, лицемерная мораль, попытки загнать тебя в рамки чужого «надо». Тебе физически душно рядом с тем, что сужает мир.</p>
+    </li>
+  </ul>
+
+  <div class="footer" id="footer">
+    <h2>Как тебя видят, когда ты входишь</h2>
+    <p>Ты входишь — и пространство расширяется. Не громче, не ярче — а свободнее, будто в комнате открыли окно. Кто-то ловит твою улыбку, кто-то — твой взгляд, кто-то просто чувствует: «с ней можно быть настоящей и не бояться, что осудят».</p>
+    <p>Люди вокруг начинают дышать легче, шутить смелее, мечтать всерьёз. Ты приносишь с собой горизонт — умение видеть больше, верить глубже, идти туда, куда другие боятся. В мире, где всё сжимается и тревожно, ты — та, кто напоминает: жизнь — это движение и большой простор.</p>
+    <div class="socials">
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var wheelContainer = document.getElementById('wheelContainer');
+      var mainWheel      = document.getElementById('mainWheel');
+      var title          = document.getElementById('title');
+      var footer         = document.getElementById('footer');
+      var items          = document.querySelectorAll('.zodiac-item');
+
+      setTimeout(function() {
+        if (mainWheel) mainWheel.classList.add('center-sign');
+      }, 800);
+
+      setTimeout(function() {
+        if (wheelContainer) wheelContainer.classList.add('parked');
+        if (title) title.classList.add('active');
+      }, 2800);
+
+      setTimeout(function() {
+        items.forEach(function(item, i) {
+          setTimeout(function() {
+            item.classList.add('visible');
+          }, i * 350);
+        });
+
+        setTimeout(function() {
+          if (footer) footer.classList.add('active');
+        }, items.length * 350 + 500);
+      }, 3600);
+    });
+  </script>
+</body>
+</html>
