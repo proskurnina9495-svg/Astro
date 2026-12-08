@@ -25,7 +25,7 @@
       position: relative;
     }
 
-    /* МНОГО ЗВЁЗД НА ФОНЕ */
+    /* Много звёзд на фоне */
     body::before {
       content: "";
       position: fixed;
@@ -98,7 +98,7 @@
       to   { transform: rotate(360deg); }
     }
 
-    /* Кнопка-звезда (стиль как на 2-м скрине) */
+    /* Кнопка-звезда */
     .sign {
       position: absolute;
       width: 80px;
@@ -117,7 +117,7 @@
         0 0 30px rgba(232,196,122,0.15),
         inset 0 0 15px rgba(232,196,122,0.1);
       transition: all 0.3s ease;
-      /* Убираем анимацию вращения, чтобы не ломать позицию */
+      transform: translate(-50%, -50%);
     }
 
     .sign:hover {
@@ -125,19 +125,12 @@
       border-color: #fff;
       box-shadow:
         0 0 25px rgba(232,196,122,0.9),
-        0 0 50px rgba(232,196,122,0.5)
-
-
-,
+        0 0 50px rgba(232,196,122,0.5),
         inset 0 0 20px rgba(232,196,122,0.3);
-      /* scale без translate */
-      transform: scale(1.1) translate(-50%, -50%);
-      z-index: 10;
-    }
 
-    /* Базовый transform только для позиционирования */
-    .sign {
-      transform: translate(-50%, -50%);
+
+transform: scale(1.1) translate(-50%, -50%);
+      z-index: 10;
     }
 
     .sign .glyph {
@@ -169,21 +162,42 @@
       letter-spacing: 0.5px;
     }
 
-    /* Адаптив */
+    /* Адаптив для телефона */
     max-width: 560px {
+      body {
+        padding: 20px 10px;
+      }
       .zodiac {
-        width: 320px;
-        height: 320px;
+        width: 90vw;
+        height: 90vw;
+        max-width: 400px;
+        max-height: 400px;
+      }
+      .zodiac::before {
+        inset: 12vw;
       }
       .sign {
-        width: 60px;
-        height: 60px;
+        width: 16vw;
+        height: 16vw;
+        max-width: 64px;
+        max-height: 64px;
         border-width: 1px;
       }
-      .sign .glyph { font-size: 22px; }
-      .sign .label { display: none; }
-      h1 { font-size: 20px; margin-bottom: 40px; }
-      .hint { margin-top: 40px; }
+      .sign .glyph {
+        font-size: 5vw;
+        margin-bottom: 0;
+      }
+      .sign .label {
+        display: none;
+      }
+      h1 {
+        font-size: 20px;
+        margin-bottom: 30px;
+      }
+      .hint {
+        margin-top: 30px;
+        font-size: 11px;
+      }
     }
   </style>
 </head>
@@ -214,22 +228,18 @@
     ];
 
     const zodiac = document.getElementById('zodiac');
-
-    const radius = 46;   // % от ширины круга
+    const radius = 46; // % от ширины круга
 
     signs.forEach((s, i) => {
-      const angle = (i * 30 - 90) * Math.PI / 180;  // -90 чтобы Овен был вверху
+      const angle = (i * 30 - 90) * Math.PI / 180;
       const x = 50 + Math.cos(angle) * radius;
       const y = 50 + Math.sin(angle) * radius;
 
       const a = document.createElement('a');
       a.className = 'sign';
       a.href = s.href;
-
-      // ВАЖНО: координаты через left/top — это не мешает transform
       a.style.left = x + '%';
       a.style.top  = y + '%';
-
       a.innerHTML = `<span class="glyph">${s.glyph}</span><span class="label">${s.label}</span>`;
       zodiac.appendChild(a);
     });
