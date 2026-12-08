@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Асценденты · Моими глазами</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       background: radial-gradient(circle at 50% 50%, #2a0a20 0%, #120216 45%, #030005 100%);
       color: #f2f5f3;
@@ -13,64 +19,201 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 60px 20px;
+      justify-content: center;
+      padding: 40px 20px;
+      overflow-x: hidden;
     }
+
+    /* Звёзды на фоне */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 60% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 80% 20%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 90% 50%, #fff, transparent),
+        radial-gradient(1px 1px at 10% 60%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 70% 40%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 30% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 50% 50%, #fff, transparent);
+      opacity: 0.55;
+      animation: twinkle 6s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0%   { opacity: 0.35; }
+      100% { opacity: 0.8; }
+    }
+
     h1 {
+      position: relative;
+      z-index: 1;
       color: #f5d999;
-      font-size: 28px;
-      margin-bottom: 40px;
+      font-size: 26px;
+      margin-bottom: 70px;
       text-align: center;
-      text-shadow: 0 0 20px rgba(232,196,122,0.5);
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(232,196,122,0.6), 0 0 40px rgba(232,196,122,0.3);
     }
-    ul {
-      list-style: none;
-      padding: 0;
-      width: 100%;
-      max-width: 420px;
+
+    /* Круг */
+    .zodiac {
+      position: relative;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      border: 1px solid rgba(232,196,122,0.35);
+      box-shadow:
+        0 0 30px rgba(232,196,122,0.15),
+        inset 0 0 60px rgba(232,196,122,0.08);
+      z-index: 1;
+      animation: rotateSlow 240s linear infinite;
+    }
+
+    .zodiac::before {
+      content: "";
+      position: absolute;
+      inset: 60px;
+      border-radius: 50%;
+      border: 1px dashed rgba(232,196,122,0.2);
+    }
+
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Кнопка-звезда */
+    .sign {
+      position: absolute;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-    li a {
-      display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 14px 20px;
-      background: linear-gradient(135deg, rgba(232,196,122,0.10), rgba(232,196,122,0.02));
-      border: 1px solid #e8c47a;
-      border-radius: 12px;
-      color: #f2f5f3;
+      justify-content: center;
       text-decoration: none;
-      font-size: 16px;
-      transition: background 0.3s, transform 0.3s;
+      color: #f2f5f3;
+      background: radial-gradient(circle, rgba(232,196,122,0.14), rgba(232,196,122,0.02));
+      border: 1px solid rgba(232,196,122,0.55);
+      box-shadow: 0 0 14px rgba(232,196,122,0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+      animation: rotateBack 240s linear infinite;
     }
-    li a:hover {
-      background: rgba(232,196,122,0.2);
-      transform: translateX(4px);
+
+    .sign:hover {
+      background: radial-gradient(circle, rgba(232,196,122,0.4), rgba(232,196,122,0.1));
+      box-shadow:
+        0 0 25px rgba(232,196,122,0.8),
+        0 0 50px rgba(232,196,122,0.4);
+      transform: scale(1.15);
     }
-    li a span:first-child {
-      font-size: 22px;
-      color: #e8c47a;
-      width: 28px;
-      text-align: center;
+
+    @keyframes rotateBack {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+
+    .sign .glyph {
+      font-size: 24px;
+      color: #f5d999;
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(232,196,122,0.8);
+    }
+
+    .sign .label {
+      font-size: 9px;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* Подсказка */
+    .hint {
+      position: relative;
+      z-index: 1;
+      margin-top: 60px;
+      font-size: 12px;
+      color: rgba(242,245,243,0.4);
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+
+
+/* Адаптив */
+    max-width: 560px {
+      .zodiac {
+        width: 320px;
+        height: 320px;
+      }
+      .sign {
+        width: 56px;
+        height: 56px;
+      }
+      .sign .glyph { font-size: 18px; }
+      .sign .label { display: none; }
+      h1 { font-size: 20px; margin-bottom: 40px; }
+      .hint { margin-top: 40px; }
     }
   </style>
 </head>
 <body>
-  <h1>Асценденты · Моими глазами</h1>
-  <ul>
-    <li><a href="oven.html"><span>♈</span><span>Овен</span></a></li>
-    <li><a href="telec.html"><span>♉</span><span>Телец</span></a></li>
-    <li><a href="bliznecy.html"><span>♊</span><span>Близнецы</span></a></li>
-    <li><a href="rac.html"><span>♋</span><span>Рак</span></a></li>
-    <li><a href="lev.html"><span>♌</span><span>Лев</span></a></li>
-    <li><a href="deva.html"><span>♍</span><span>Дева</span></a></li>
-    <li><a href="vesy.html"><span>♎</span><span>Весы</span></a></li>
-    <li><a href="skorpion.html"><span>♏</span><span>Скорпион</span></a></li>
-    <li><a href="strelec.html"><span>♐</span><span>Стрелец</span></a></li>
-    <li><a href="kozerog.html"><span>♑</span><span>Козерог</span></a></li>
-    <li><a href="vodoley.html"><span>♒</span><span>Водолей</span></a></li>
-    <li><a href="ryby.html"><span>♓</span><span>Рыбы</span></a></li>
-  </ul>
+
+  <h1>✦ Асценденты ✦</h1>
+
+  <div class="zodiac" id="zodiac">
+    <!-- Скрипт расставит 12 знаков по кругу -->
+  </div>
+
+  <p class="hint">выбери свой знак на колесе</p>
+
+  <script>
+    const signs = [
+      { href: "oven.html",     glyph: "♈", label: "Овен" },
+      { href: "telec.html",    glyph: "♉", label: "Телец" },
+      { href: "bliznecy.html", glyph: "♊", label: "Близнецы" },
+      { href: "rac.html",      glyph: "♋", label: "Рак" },
+      { href: "lev.html",      glyph: "♌", label: "Лев" },
+      { href: "deva.html",     glyph: "♍", label: "Дева" },
+      { href: "vesy.html",     glyph: "♎", label: "Весы" },
+      { href: "skorpion.html", glyph: "♏", label: "Скорпион" },
+      { href: "strelec.html",  glyph: "♐", label: "Стрелец" },
+      { href: "kozerog.html",  glyph: "♑", label: "Козерог" },
+      { href: "vodoley.html",  glyph: "♒", label: "Водолей" },
+      { href: "ryby.html",     glyph: "♓", label: "Рыбы" }
+    ];
+
+    const zodiac = document.getElementById('zodiac');
+
+    const radius = 46;   // % от ширины круга
+    signs.forEach((s, i) => {
+      const angle = (i * 30 - 90) * Math.PI / 180;  // -90 чтобы Овен был вверху
+      const x = 50 + Math.cos(angle) * radius;
+      const y = 50 + Math.sin(angle) * radius;
+
+      const a = document.createElement('a');
+      a.className = 'sign';
+      a.href = s.href;
+      a.style.left = x + '%';
+      a.style.top  = y + '%';
+      a.style.transform = 'translate(-50%, -50%)';
+      a.innerHTML = `<span class="glyph">${s.glyph}</span><span class="label">${s.label}</span>`;
+      zodiac.appendChild(a);
+
+      // компенсируем обратное вращение
+      a.style.animationDelay = `0s`;
+    });
+  </script>
+
 </body>
 </html>
+
+
