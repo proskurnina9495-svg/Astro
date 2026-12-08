@@ -22,44 +22,53 @@
       justify-content: center;
       padding: 40px 20px;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* Звёзды на фоне */
+    /* МНОГО ЗВЁЗД НА ФОНЕ */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background-image:
-        radial-gradient(1px 1px at 20% 30%, #fff, transparent),
-        radial-gradient(1px 1px at 60% 70%, #fff, transparent),
-        radial-gradient(1px 1px at 80% 20%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 40% 80%, #ffe9b0, transparent),
-        radial-gradient(1px 1px at 90% 50%, #fff, transparent),
-        radial-gradient(1px 1px at 10% 60%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 70% 40%, #ffe9b0, transparent),
-        radial-gradient(1px 1px at 30% 10%, #fff, transparent),
-        radial-gradient(1px 1px at 50% 50%, #fff, transparent);
-      opacity: 0.55;
-      animation: twinkle 6s ease-in-out infinite alternate;
+        radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 25% 70%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 45% 15%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 80% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 85%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 15% 90%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 60% 55%, #fff, transparent),
+        radial-gradient(1px 1px at 35% 40%, #fff, transparent),
+        radial-gradient(2px 2px at 70% 80%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 5% 50%, #fff, transparent),
+        radial-gradient(1px 1px at 50% 95%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 85% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 20% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 30% 85%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 65% 25%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 75% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 95% 45%, #fff, transparent);
+      opacity: 0.7;
+      animation: twinkle 4s ease-in-out infinite alternate;
       pointer-events: none;
       z-index: 0;
     }
 
     @keyframes twinkle {
-      0%   { opacity: 0.35; }
-      100% { opacity: 0.8; }
+      0%   { opacity: 0.4; }
+      100% { opacity: 0.9; }
     }
 
     h1 {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       color: #f5d999;
-      font-size: 26px;
-      margin-bottom: 70px;
+      font-size: 28px;
+      margin-bottom: 60px;
       text-align: center;
       font-weight: 400;
-      letter-spacing: 1px;
-      text-shadow: 0 0 20px rgba(232,196,122,0.6), 0 0 40px rgba(232,196,122,0.3);
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(232,196,122,0.8), 0 0 40px rgba(232,196,122,0.4);
     }
 
     /* Круг */
@@ -68,11 +77,11 @@
       width: 460px;
       height: 460px;
       border-radius: 50%;
-      border: 1px solid rgba(232,196,122,0.35);
+      border: 1px solid rgba(232,196,122,0.4);
       box-shadow:
-        0 0 30px rgba(232,196,122,0.15),
-        inset 0 0 60px rgba(232,196,122,0.08);
-      z-index: 1;
+        0 0 40px rgba(232,196,122,0.15),
+        inset 0 0 80px rgba(232,196,122,0.05);
+      z-index: 2;
       animation: rotateSlow 240s linear infinite;
     }
 
@@ -81,7 +90,7 @@
       position: absolute;
       inset: 60px;
       border-radius: 50%;
-      border: 1px dashed rgba(232,196,122,0.2);
+      border: 1px dashed rgba(232,196,122,0.3);
     }
 
     @keyframes rotateSlow {
@@ -89,11 +98,11 @@
       to   { transform: rotate(360deg); }
     }
 
-    /* Кнопка-звезда */
+    /* Кнопка-звезда (стиль как на 2-м скрине) */
     .sign {
       position: absolute;
-      width: 76px;
-      height: 76px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
       display: flex;
       flex-direction: column;
@@ -101,64 +110,77 @@
       justify-content: center;
       text-decoration: none;
       color: #f2f5f3;
-      background: radial-gradient(circle, rgba(232,196,122,0.14), rgba(232,196,122,0.02));
-      border: 1px solid rgba(232,196,122,0.55);
-      box-shadow: 0 0 14px rgba(232,196,122,0.25);
-      transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
-      animation: rotateBack 240s linear infinite;
+      background: radial-gradient(circle at 35% 35%, rgba(30, 10, 20, 0.9), rgba(10, 2, 8, 0.95));
+      border: 2px solid rgba(232,196,122,0.8);
+      box-shadow:
+        0 0 15px rgba(232,196,122,0.4),
+        0 0 30px rgba(232,196,122,0.15),
+        inset 0 0 15px rgba(232,196,122,0.1);
+      transition: all 0.3s ease;
+      /* Убираем анимацию вращения, чтобы не ломать позицию */
     }
 
     .sign:hover {
-      background: radial-gradient(circle, rgba(232,196,122,0.4), rgba(232,196,122,0.1));
+      background: radial-gradient(circle at 35% 35%, rgba(60, 20, 30, 0.95), rgba(20, 5, 15, 1));
+      border-color: #fff;
       box-shadow:
-        0 0 25px rgba(232,196,122,0.8),
-        0 0 50px rgba(232,196,122,0.4);
-      transform: scale(1.15);
+        0 0 25px rgba(232,196,122,0.9),
+        0 0 50px rgba(232,196,122,0.5)
+
+
+,
+        inset 0 0 20px rgba(232,196,122,0.3);
+      /* scale без translate */
+      transform: scale(1.1) translate(-50%, -50%);
+      z-index: 10;
     }
 
-    @keyframes rotateBack {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(-360deg); }
+    /* Базовый transform только для позиционирования */
+    .sign {
+      transform: translate(-50%, -50%);
     }
 
     .sign .glyph {
-      font-size: 24px;
+      font-size: 32px;
       color: #f5d999;
       line-height: 1;
-      text-shadow: 0 0 10px rgba(232,196,122,0.8);
+      text-shadow: 0 0 15px rgba(232,196,122,0.8), 0 0 5px rgba(255,255,255,0.5);
+      margin-bottom: 2px;
     }
 
     .sign .label {
-      font-size: 9px;
+      font-size: 10px;
       margin-top: 4px;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      opacity: 0.85;
+      opacity: 0.9;
+      color: #f5d999;
+      text-shadow: 0 0 5px rgba(0,0,0,0.8);
     }
 
     /* Подсказка */
     .hint {
       position: relative;
-      z-index: 1;
-      margin-top: 60px;
+      z-index: 2;
+      margin-top: 50px;
       font-size: 12px;
       color: rgba(242,245,243,0.4);
       font-style: italic;
       letter-spacing: 0.5px;
     }
 
-
-/* Адаптив */
+    /* Адаптив */
     max-width: 560px {
       .zodiac {
         width: 320px;
         height: 320px;
       }
       .sign {
-        width: 56px;
-        height: 56px;
+        width: 60px;
+        height: 60px;
+        border-width: 1px;
       }
-      .sign .glyph { font-size: 18px; }
+      .sign .glyph { font-size: 22px; }
       .sign .label { display: none; }
       h1 { font-size: 20px; margin-bottom: 40px; }
       .hint { margin-top: 40px; }
@@ -194,6 +216,7 @@
     const zodiac = document.getElementById('zodiac');
 
     const radius = 46;   // % от ширины круга
+
     signs.forEach((s, i) => {
       const angle = (i * 30 - 90) * Math.PI / 180;  // -90 чтобы Овен был вверху
       const x = 50 + Math.cos(angle) * radius;
@@ -202,14 +225,13 @@
       const a = document.createElement('a');
       a.className = 'sign';
       a.href = s.href;
+
+      // ВАЖНО: координаты через left/top — это не мешает transform
       a.style.left = x + '%';
       a.style.top  = y + '%';
-      a.style.transform = 'translate(-50%, -50%)';
+
       a.innerHTML = `<span class="glyph">${s.glyph}</span><span class="label">${s.label}</span>`;
       zodiac.appendChild(a);
-
-      // компенсируем обратное вращение
-      a.style.animationDelay = `0s`;
     });
   </script>
 
