@@ -25,42 +25,51 @@
       position: relative;
     }
 
-    /* МНОГО МЕРЦАЮЩИХ ЗВЁЗД */
+    /* Звёзды на фоне */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background-image:
-        radial-gradient(1px 1px at 5% 10%, #fff, transparent),
-        radial-gradient(1px 1px at 15% 25%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 30% 5%, #ffe9b0, transparent),
-        radial-gradient(1px 1px at 45% 30%, #fff, transparent),
-        radial-gradient(1px 1px at 60% 15%, #fff, transparent),
-        radial-gradient(2px 2px at 75% 25%, #ffe9b0, transparent),
-        radial-gradient(1px 1px at 90% 10%, #fff, transparent),
-        radial-gradient(1px 1px at 95% 40%, #fff, transparent),
-        radial-gradient(1px 1px at 8% 55%, #fff, transparent),
-        radial-gradient(1px 1px at 20% 75%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 35% 60%, #ffe9b0, transparent),
-        radial-gradient(1px 1px at 50% 80%, #fff, transparent),
-        radial-gradient(1px 1px at 65% 70%, #fff, transparent),
-        radial-gradient(2px 2px at 80% 55%, #ffe9b0, transparent),
-        radial-gradient(1px 1px at 95% 75%, #fff, transparent),
-        radial-gradient(1px 1px at 10% 90%, #fff, transparent),
-        radial-gradient(1px 1px at 30% 95%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 55% 92%, #ffe9b0, transparent),
-        radial-gradient(1px 1px at 70% 88%, #fff, transparent),
-        radial-gradient(1px 1px at 88% 95%, #fff, transparent),
-        radial-gradient(1px 1px at 3% 35%, #fff, transparent),
-        radial-gradient(1px 1px at 98% 60%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 40% 45%, #ffe9b0, transparent),
-        radial-gradient(1px 1px at 42% 12%, #fff, transparent),
-        radial-gradient(1px 1px at 78% 42%, #fff, transparent),
-        radial-gradient(1px 1px at 62% 95%, #fff, transparent),
-        radial-gradient(1px 1px at 22% 48%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 87% 70%, #ffe9b0, transparent),
-        radial-gradient(1px 1px at 33% 78%, #fff, transparent);
-      opacity: 0.75;
+        radial-gradient(1px 1px at 3% 8%, #fff, transparent),
+        radial-gradient(1px 1px at 9% 22%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 16% 5%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 24% 18%, #fff, transparent),
+        radial-gradient(2px 2px at 32% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 25%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 48% 8%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 56% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 64% 5%, #fff, transparent),
+        radial-gradient(2px 2px at 72% 15%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 80% 8%, #fff, transparent),
+        radial-gradient(1px 1px at 88% 22%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 95% 12%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 5% 42%, #fff, transparent),
+        radial-gradient(1px 1px at 12% 55%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 22% 48%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 30% 62%, #fff, transparent),
+        radial-gradient(2px 2px at 38% 52%, #fff, transparent),
+        radial-gradient(1px 1px at 46% 68%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 54% 58%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 62% 72%, #fff, transparent),
+        radial-gradient(1px 1px at 70% 55%, #fff, transparent),
+        radial-gradient(2px 2px at 78% 65%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 86% 58%, #fff, transparent),
+        radial-gradient(1px 1px at 94% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 4% 78%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 14% 88%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 25% 82%, #fff, transparent),
+        radial-gradient(1px 1px at 35% 95%, #fff, transparent),
+        radial-gradient(2px 2px at 45% 85%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 55% 92%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 65% 82%, #fff, transparent),
+        radial-gradient(1px 1px at 75% 95%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 88%, #ffe9b0, transparent),
+        radial-gradient(1px 1px at 95% 95%, #fff, transparent),
+        radial-gradient(1px 1px at 10% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 50% 45%, #fff, transparent),
+        radial-gradient(1px 1px at 92% 32%, #fff, transparent);
+      opacity: 0.9;
       animation: twinkle 3s ease-in-out infinite alternate;
       pointer-events: none;
       z-index: 0;
@@ -68,7 +77,7 @@
 
     @keyframes twinkle {
       0%   { opacity: 0.35; }
-      100% { opacity: 0.95; }
+      100% { opacity: 1; }
     }
 
     h1 {
@@ -83,7 +92,6 @@
       text-shadow: 0 0 20px rgba(232,196,122,0.8), 0 0 40px rgba(232,196,122,0.4);
     }
 
-    /* Колесо (без вращения) */
     .zodiac {
       position: relative;
       width: 460px;
@@ -92,9 +100,10 @@
       border: 1px solid rgba(232,196,122,0.4);
       box-shadow:
         0 0 40px rgba(232,196,122,0.15),
-        inset 0 0 80px rgba(232,196,122,0.05);
+
+
+inset 0 0 80px rgba(232,196,122,0.05);
       z-index: 2;
-      /* вращение отключено */
     }
 
     .zodiac::before {
@@ -105,7 +114,6 @@
       border: 1px dashed rgba(232,196,122,0.3);
     }
 
-    /* Кнопка-звезда */
     .sign {
       position: absolute;
       width: 76px;
@@ -116,10 +124,7 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      color: #f2
-
-
-f5f3;
+      color: #f2f5f3;
       background: radial-gradient(circle at 35% 35%, rgba(30, 10, 20, 0.9), rgba(10, 2, 8, 0.95));
       border: 2px solid rgba(232,196,122,0.8);
       box-shadow:
@@ -128,11 +133,9 @@ f5f3;
         inset 0 0 15px rgba(232,196,122,0.1);
       transition: all 0.3s ease;
       transform: translate(-50%, -50%);
-      /* Пульсация */
       animation: pulse 3s ease-in-out infinite;
     }
 
-    /* Задержка для каждой кнопки, чтобы пульсировали по очереди */
     .sign:nth-child(1)  { animation-delay: 0s; }
     .sign:nth-child(2)  { animation-delay: 0.25s; }
     .sign:nth-child(3)  { animation-delay: 0.5s; }
@@ -193,7 +196,6 @@ f5f3;
       text-shadow: 0 0 5px rgba(0,0,0,0.8);
     }
 
-    /* Подсказка */
     .hint {
       position: relative;
       z-index: 2;
@@ -204,33 +206,32 @@ f5f3;
       letter-spacing: 0.5px;
     }
 
-    /* Адаптив для телефона */
     max-width: 560px {
       body {
         padding: 20px 10px;
       }
       .zodiac {
-        width: 88vw;
-        height: 88vw;
+        width: 94vw;
+        height: 94vw;
         max-width: 400px;
         max-height: 400px;
       }
       .zodiac::before {
-        inset: 11vw;
+        inset: 10vw;
       }
       .sign {
-        width: 14vw;
-        height: 14vw;
-        max-width: 58px;
-        max-height: 58px;
+        width: 12.5vw;
+        height: 12.5vw;
+        max-width: 52px;
+        max-height: 52px;
         border-width: 1px;
       }
       .sign .glyph {
-        font-size: 4.5vw;
+        font-size: 4vw;
         margin-bottom: 0;
       }
       .sign .label {
-        display: none; /* на телефоне подписи скрываем */
+        display: none;
       }
       h1 {
         font-size: 20px;
@@ -247,9 +248,7 @@ f5f3;
 
   <h1>✦ Асценденты ✦</h1>
 
-  <div class="zodiac" id="zodiac">
-    <!-- Скрипт расставит 12 знаков по кругу -->
-  </div>
+  <div class="zodiac" id="zodiac"></div>
 
   <p class="hint">выбери свой знак на колесе</p>
 
@@ -257,14 +256,13 @@ f5f3;
     const signs = [
       { href: "oven.html",     glyph: "♈", label: "Овен" },
       { href: "telec.html",    glyph: "♉", label: "Телец" },
-      { href: "bliznecy.html", glyph: "♊", label: "Близнецы" },
+
+
+{ href: "bliznecy.html", glyph: "♊", label: "Близнецы" },
       { href: "rac.html",      glyph: "♋", label: "Рак" },
       { href: "lev.html",      glyph: "♌", label: "Лев" },
       { href: "deva.html",     glyph: "♍", label: "Дева" },
-      { href: "vesy.html"
-
-
-,     glyph: "♎", label: "Весы" },
+      { href: "vesy.html",     glyph: "♎", label: "Весы" },
       { href: "skorpion.html", glyph: "♏", label: "Скорпион" },
       { href: "strelec.html",  glyph: "♐", label: "Стрелец" },
       { href: "kozerog.html",  glyph: "♑", label: "Козерог" },
@@ -273,7 +271,7 @@ f5f3;
     ];
 
     const zodiac = document.getElementById('zodiac');
-    const radius = 44; // чуть уменьшили, чтобы был отступ от края
+    const radius = 38; // ← УМЕНЬШИЛИ с 44 до 38, кнопки ближе к центру
 
     signs.forEach((s, i) => {
       const angle = (i * 30 - 90) * Math.PI / 180;
