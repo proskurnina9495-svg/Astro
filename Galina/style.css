@@ -1,0 +1,431 @@
+:root {
+  --bg: #0f3330;
+  --bg-soft: #143f3b;
+  --text: #e6ece8;
+  --text-dim: #93a8a3;
+  --accent: #e8c47a;
+  --border: #23524c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 28px 80px;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 0 0 8px;
+  color: #f5f8f5;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  font-size: 15px;
+  margin-bottom: 32px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 17px;
+  margin: 28px 0 10px;
+  color: #d8e0dd;
+  font-weight: 600;
+}
+
+h3.accent {
+  color: #e8c47a;
+  font-style: italic;
+  font-weight: 600;
+}
+
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 16px; padding-left: 22px; }
+li { margin-bottom: 8px; }
+
+blockquote {
+  margin: 22px 0;
+  padding: 14px 18px;
+  background: var(--bg-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+.warn { color: #e8604c; }
+
+.footer {
+  margin-top: 60px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.footer .links {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer .links a {
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer .links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.print-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--text-dim);
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.chart-block {
+  margin: 0 0 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  padding: 14px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.chart-block .chart-title {
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+.chart-block svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+/* --- Звёзды --- */
+
+@keyframes twinkle {
+  0%   { opacity: 0.15; }
+  40%  { opacity: 1; }
+  60%  { opacity: 0.95; }
+  100% { opacity: 0.15; }
+}
+
+@keyframes shimmer-cool {
+  0%   { color: #cfe2ff; }
+  25%  { color: #a8c8ff; }
+  50%  { color: #dce8ff; }
+  75%  { color: #b8d4ff; }
+  100% { color: #e0ecff; }
+}
+
+@keyframes shimmer-warm {
+  0%   { color: #ffd4c0; }
+  25%  { color: #ffb090; }
+  50%  { color: #ffc8b0; }
+  75%  { color: #ffa080; }
+  100% { color: #ffe0d0; }
+}
+
+.stars .star {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.stars .star-cool {
+  animation: twinkle 4s ease-in-out infinite, shimmer-cool 6s linear infinite;
+}
+
+.stars .star-warm {
+  animation: twinkle 4.5s ease-in-out infinite, shimmer-warm 5.5s linear infinite;
+}
+
+.stars .star:nth-child(3n)   { animation-duration: 5.5s; animation-delay: -1.7s; }
+.stars .star:nth-child(3n+1) { animation-duration: 3.2s; animation-delay: -2.3s; }
+.stars .star:nth-child(3n+2) { animation-duration: 4.6s; animation-delay: -0.8s; }
+.stars .star:nth-child(5n)   { animation-duration: 6.2s; animation-delay: -3.1s; }
+
+/* ==== Раскрывающиеся разделы разбора (золотая рамка) ==== */
+
+.section-box {
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  margin: 18px 0;
+  background: rgba(232, 196, 122, 0.04);
+  padding: 0 18px;
+}
+
+.section-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 14px 0;
+  list-style: none;
+}
+
+.section-summary::-webkit-details-marker { display: none; }
+
+.section-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.section-arrow {
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1;
+  transition: transfo
+
+
+rm 0.2s ease;
+}
+
+.section-box[open] .section-arrow {
+  transform: rotate(180deg);
+}
+
+.section-body {
+  padding: 14px 0 16px;
+  border-top: 1px solid rgba(232, 196, 122, 0.25);
+}
+
+.section-lead {
+  font-style: italic;
+  color: #d8c9a8;
+  margin-bottom: 12px;
+}
+
+.section-p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+/* Список домов — без цифр, без маркеров */
+.section-list {
+  list-style: none;
+  margin: 0 0 14px 0;
+  padding-left: 0;
+  line-height: 1.6;
+}
+
+.section-list li {
+  margin-bottom: 10px;
+}
+
+.section-sublist {
+  margin: 0 0 14px 18px;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+.section-subtitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 16px 0 8px;
+}
+
+/* ==== Акценты в тексте разбора ==== */
+
+.gold-mark {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.gold-word {
+  color: #f3d995;
+  font-weight: 600;
+}
+
+/* ==== Пульс свёрнутого блока ==== */
+
+@keyframes frame-pulse {
+  0%, 100% {
+    border-color: rgba(232, 196, 122, 0.45);
+    box-shadow: 0 0 0 0 rgba(232, 196, 122, 0.0);
+  }
+  50% {
+    border-color: rgba(232, 196, 122, 1);
+    box-shadow: 0 0 14px 0 rgba(232, 196, 122, 0.25);
+  }
+}
+
+@keyframes arrow-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(3px) rotate(0deg); }
+}
+
+.section-box:not([open]) {
+  animation: frame-pulse 3.2s ease-in-out infinite;
+}
+
+.section-box:not([open]) .section-arrow {
+  animation: arrow-bob 1.8s ease-in-out infinite;
+}
+
+/* ==== Адаптив (исправлено: добавлен @media) ==== */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 36px 18px 60px;
+  }
+
+  h1 { font-size: 26px; }
+  h2 { font-size: 20px; }
+
+  .section-summary {
+    padding: 12px 0;
+  }
+}
+
+/* ==========================================================
+   Оживление — только безопасное, разметка не тронута
+   ========================================================== */
+
+/* Кольцо карты — тонкое свечение */
+@keyframes ringGlow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(140, 190, 255, 0.25)); }
+  50%      { filter: drop-shadow(0 0 6px rgba(140, 190, 255, 0.55)); }
+}
+
+.chart-block svg > circle[r="260"] {
+  animation: ringGlow 7s ease-in-out infinite;
+}
+
+/* Печать — без анимаций */
+@media print {
+  * { animation: none !important; }
+}
+/* ==========================================================
+   Звёздная пыль поверх карты (без изменений в app.js)
+   ========================================================== */
+.chart-block { position: relative; }
+
+.chart-block::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  border-radius: 8px;
+  z-index: 2;
+
+  background-image:
+    radial-gradient(circle 1px   at  8%  12%, rgba(207, 226, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(circle 0.8px at 22%  28%, rgba(255, 212, 192, 0.8) 50%, transparent 51%),
+    radial-gradient(circle 1.2px at 37%  16%, rgba(168, 200, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(circle 0.7px at 51%   9%, rgba(255, 200, 176, 0.7) 50%, transparent 51%),
+    radial-gradient(circle 0.9px at 68%  22%, rgba(207, 226, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(circle 1.1px at 82%  14%, rgba(255, 216, 200, 0.85) 50%, transparent 51%),
+    radial-gradient(circle 0.8px at 91%  33%, rgba(168, 200, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(circle 1px   at 11%  42%, rgba(255, 212, 192, 0.8) 50%, transparent 51%),
+    radial-gradient(circle 0.7px at 27%  51%, rgba(207, 226, 255, 0.65) 50%, transparent 51%),
+    radial-gradient(circle 1.3px at 44%  38%, rgba(255, 200, 176, 0.85) 50%, transparent 51%),
+    radial-gradient(circle 0.8px at 59%  47%, rgba(168, 200, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(circle 1px   at 74%  41%, rgba(255, 212, 192, 0.8) 50%, transparent 51%),
+    radial-gradient(circle 0.7px at 88%  53%, rgba(207, 226, 255, 0.65) 50%, transparent 51%),
+    radial-gradient(circle 0.9px at 16%  64%, rgba(255, 200, 176, 0.75) 50%, transparent 51%),
+    radial-gradient(circle 1.1px at 33%  73%, rgba(168, 200, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(circle 0.7px at 48%  62%, rgba(255, 216, 200, 0.7) 50%, transparent 51%),
+    radial-gradient(circle 1px   at 64%  71%, rgba(207, 226, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(circle 0.8px at 79%  65%, rgba(255, 200, 176, 0.75) 50%, transparent 51%),
+    radial-gradient(circle 1.2px at 92%  78%, rgba(168, 200, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(circle 0.7px at 12%  85%, rgba(255, 212, 192, 0.7) 50%, transparent 51%),
+    radial-gradient(circle 1px   at 29%  91%, rgba(207, 226, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(circle 0.8px at 47%  87%, rgba(255, 216, 200, 0.7) 50%, transparent 51%),
+    radial-gradient(circle 1.1px at 66%  93%, rgba(168, 200, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(circle 0.7px at 84%  89%, rgba(255, 200, 176, 0.7) 50%, transparent 51%),
+    radial-gradient(circle 0.9px at  3%  61%, rgba(207, 226, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(circle 0.8px at 97%  47%, rgba(255, 212, 192, 0.6) 50%, transparent 51%),
+    radial-gradient(circle 1px   at 55%  26%, rgba(168, 200, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(circle 0.7px at 41%  24%, rgba(255, 216, 200, 0.65) 50%, transparent 51%),
+    radial-gradient(circle 0.9px at 21%  76%, rgba(207, 226, 255, 0.65) 50%, transparent 51%),
+    radial-gradient(circle 0.8px at 71%  82%, rgba(255, 200, 176, 0.65) 50%, transparent 51%);
+
+  animation: dustTwinkle 5s ease-in-out infinite;
+}
+
+@keyframes cometFloat {
+  0%, 100% { transform: translate(140px, 95px) rotate(-22deg); }
+  50%      { transform: translate(156px, 80px) rotate(-22deg); }
+}
+
+.chart-block:nth-of-type(2n)::before { animation-delay: -1.5s; }
+.chart-block:nth-of-type(3n)::before { animation-delay: -3s; }
+@keyframes cometFloat {
+  0%, 100% { transform: translate(120px, 90px); }
+  50%      { transform: translate(134px, 76px); }
+}
+.chart-block svg .comet {
+  animation: cometFloat 9s ease-in-out infinite;
+}
+.gold {
+  background: linear-gradient(90deg, #f2cc6b 0%, #d4a73a 50%, #b88a3a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 1.2em 0 0.5em;
+  font-size: 1.05em;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
